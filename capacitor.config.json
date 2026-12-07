@@ -1,0 +1,9 @@
+{
+  "appId": "com.teshietech.devfundmonitor",
+  "appName": "DevFund Monitor",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}

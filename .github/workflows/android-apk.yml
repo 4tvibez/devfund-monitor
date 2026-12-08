@@ -46,6 +46,9 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Generate app launcher icons
+        run: node scripts/generate-android-icons.mjs
+
       - name: Sync Capacitor
         run: npx cap sync android
 

@@ -9,6 +9,7 @@ on:
       - 'package.json'
       - 'capacitor.config.json'
       - 'scripts/**'
+      - 'assets/**'
       - '.github/workflows/android-apk.yml'
 
 permissions:
@@ -46,11 +47,11 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
-      - name: Generate app launcher icons
-        run: node scripts/generate-android-icons.mjs
-
       - name: Sync Capacitor
         run: npx cap sync android
+
+      - name: Apply DevFund launcher icons
+        run: node scripts/generate-android-icons.mjs
 
       - name: Build debug APK
         working-directory: android

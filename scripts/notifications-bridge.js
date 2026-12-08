@@ -3,6 +3,15 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 const DAILY_ID = 73001;
 const TEST_ID = 73002;
 
+async function ensureChannel() {
+  await LocalNotifications.createChannel({
+    id: 'devfund-savings-reminders',
+    name: 'Savings reminders',
+    description: 'Daily reminders to record savings in DevFund Monitor',
+    importance: 4,
+    visibility: 1
+  });
+}
 async function checkPermissions() {
   return LocalNotifications.checkPermissions();
 }
@@ -14,6 +23,7 @@ async function scheduleDaily(time) {
   if (!Number.isInteger(hour) || hour < 0 || hour > 23 || !Number.isInteger(minute) || minute < 0 || minute > 59) {
     throw new Error('Choose a valid reminder time.');
   }
+  await ensureChannel();
   await LocalNotifications.cancel({ notifications: [{ id: DAILY_ID }] });
   await LocalNotifications.schedule({
     notifications: [{
@@ -30,6 +40,7 @@ async function cancelDaily() {
   await LocalNotifications.cancel({ notifications: [{ id: DAILY_ID }] });
 }
 async function sendTest() {
+  await ensureChannel();
   await LocalNotifications.schedule({
     notifications: [{
       id: TEST_ID,
